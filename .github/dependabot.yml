@@ -1,0 +1,20 @@
+# Weekly checks for updates. Security fixes come as soon as they're known, whatever this says.
+version: 2
+updates:
+  - package-ecosystem: github-actions      # keeps the pinned commits in the workflows current
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: pip
+    directory: /core
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: cargo
+    directory: /desktop/src-tauri
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/jobopportunitybuildersystem/jobs/security/advisories/new
+    about: Report it privately here, never in a public issue.
+  - name: Question or help
+    url: https://github.com/jobopportunitybuildersystem/jobs/discussions
+    about: Ask how something works, or share ideas, in Discussions.

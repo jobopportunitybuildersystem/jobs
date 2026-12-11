@@ -1,0 +1,39 @@
+# Reruns only the Windows app test on the installer an earlier CI run built (no rebuild).
+name: Windows app test
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "CI run whose Windows installer to test"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-app-test:
+    name: Windows app test (installer, real window)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: jobs-test-build-Windows
+          path: build-win
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Test tools and a sample recording
+        shell: bash
+        run: |
+          pip install playwright pyotp
+          curl -sfL -o jfk.wav https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav
+      - name: Install and test the app
+        run: python desktop/tests/windows_e2e.py build-win jfk.wav
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: windows-app-test
+          retention-days: 14
+          path: e2e-out/

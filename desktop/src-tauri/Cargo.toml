@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[package]
+name = "jobs-desktop"
+version = "0.1.2"
+description = "Desktop shell of J.O.B.S. (Job Opportunity Builder System)"
+license = "AGPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"   # starts and stops the Python core ("sidecar")
+serde_json = "1"
+getrandom = "0.4"          # OS random generator, for the launch token
+
+# Linux only: WebKitGTK denies the microphone unless the app answers its permission request
+# (practice interview, spoken answers). The same version Tauri's webview already uses.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "=2.0.2"
+
+[profile.release]
+strip = true
+lto = true

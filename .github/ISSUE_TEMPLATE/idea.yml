@@ -1,0 +1,20 @@
+name: Idea or wish
+description: Something the app should do, or do differently.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation in your job search, more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy
+      description: Would it send anything outside your computer (to an AI, a website, a service)? What, and to whom?

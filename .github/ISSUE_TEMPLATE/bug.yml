@@ -1,0 +1,55 @@
+name: Something doesn't work
+description: A bug, a crash, a wrong text or a screen that doesn't make sense.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Don't paste personal data** (your CV, emails, addresses, keys or passwords): this page is public.
+        For a security problem, use the private route instead (see "Security problem" when opening an issue).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → About.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Windows, Linux, Other]
+    validations:
+      required: true
+  - type: input
+    id: ai
+    attributes:
+      label: AI in use (if it's about an AI task)
+      placeholder: "e.g. on this computer (qwen3.5-4b), OpenRouter, none"
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options: [English, Português]
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots help (blur personal data first). Settings → "Save a diagnostics file" makes a .zip with no personal data that you can attach here.

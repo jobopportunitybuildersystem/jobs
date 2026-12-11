@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Desktop shell
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+# The bundled core is built by CI (core/packaging/build_sidecar.py), never committed
+desktop/src-tauri/binaries/
+
+# Local data from manual runs
+*.db
+vault.json
+# Icons are generated from desktop/make_icon.py (no binary files in the repo)
+desktop/src-tauri/icons/
+desktop/build/
+
+# Written by CI for test builds only
+core/jobs_core/build_info.json
+# The speech engine is built by CI (whisper.cpp), never committed
+core/packaging/whisper/

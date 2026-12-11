@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Every AI feature on a REAL AI: the app's own local engine and model, on made-up data
+# (core/tests/real_ai.py). Only when started by hand (Actions → Real AI test → Run workflow):
+# it downloads the model and runs for a long time on GitHub's CPU, using the repository's free minutes.
+name: Real AI test
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model: qwen3.5-2b (light, the weakest the app offers), qwen3.5-4b (standard), qwen3.5-9b (strong, very slow here)"
+        type: choice
+        default: qwen3.5-2b
+        options: [qwen3.5-2b, qwen3.5-4b, qwen3.5-9b]
+      skip:
+        description: "Features to leave out, comma-separated (for example selftest, which takes the longest)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  real-ai:
+    name: Real AI (${{ inputs.model }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install the core
+        run: pip install "./core[dev]"
+      - name: Run every AI feature
+        working-directory: core
+        run: python tests/real_ai.py --model "${{ inputs.model }}" --out ../real-ai-report --skip "${{ inputs.skip }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: real-ai-report-${{ inputs.model }}
+          path: real-ai-report/
+          retention-days: 30
