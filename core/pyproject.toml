@@ -15,7 +15,7 @@ dependencies = [
     "fastapi>=0.115",
     # FastAPI's own telemetry breaks with opentelemetry-api 1.46.0 (CI broke with it on 4 Dec 2026): every
     # request failed with "get_logger() takes 1 positional argument". Lift when FastAPI is fixed.
-    "opentelemetry-api<1.46",
+    "opentelemetry-api<1.47",
     "uvicorn>=0.30",
     "sqlcipher3>=0.6.5",      # SQLite + SQLCipher encryption, prebuilt wheels for Windows, macOS and Linux
     "argon2-cffi>=23.1",      # Argon2id password hashing (RFC 9106)
